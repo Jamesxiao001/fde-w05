@@ -9,6 +9,5 @@
   - 客户代码：`customer/w05/`
   - A～E 证据：`evidence/`
   - 复现请求：`requests/`
-  - 自检结果：`artifacts/w05/precheck.json`（passed=true，20/20；只检查结构，不代表作业通过）
 - 数据 qinghe-w05-v2.0-candidate.2，规则 qinghe-w05-rules-20261008.1。
 - 不含 .venv、.runtime、node_modules 和密钥。
