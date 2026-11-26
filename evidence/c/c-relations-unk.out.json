@@ -1,0 +1,127 @@
+{
+  "status": "ok",
+  "member_id": "Udec2b1e8c55cc75a76c1212d",
+  "accounts": [
+    {
+      "source_id": "CRM:QH10002589",
+      "system": "CRM",
+      "source_file": "crm_member_export.csv",
+      "source_row": 2589,
+      "registered_store": "9656",
+      "raw": {
+        "hy_id": "QH10002589",
+        "nm": "李苏明",
+        "mobile": "136****7363",
+        "birth": "1997-10-03",
+        "join_dt": "2023-07-19",
+        "create_tm": "2023-07-19 22:19:54",
+        "lv": "普通",
+        "stat": "1",
+        "src_ch": "商城",
+        "reg_shop": "9656",
+        "reg_dev": "466270a3797ea471",
+        "tag": ""
+      }
+    },
+    {
+      "source_id": "CRM:QH10076034",
+      "system": "CRM",
+      "source_file": "crm_member_export.csv",
+      "source_row": 76025,
+      "registered_store": "9656",
+      "raw": {
+        "hy_id": "QH10076034",
+        "nm": "李苏明",
+        "mobile": "136****7363",
+        "birth": "1997-10-03",
+        "join_dt": "20230719",
+        "create_tm": "2025-03-17 04:23:31",
+        "lv": "普通",
+        "stat": "1",
+        "src_ch": "系统导入",
+        "reg_shop": "9656",
+        "reg_dev": "",
+        "tag": ""
+      }
+    },
+    {
+      "source_id": "POS:POS21510",
+      "system": "POS",
+      "source_file": "pos_member_export.csv",
+      "source_row": 10484,
+      "registered_store": null,
+      "raw": {
+        "pos_member_id": "POS21510",
+        "name": "李苏明",
+        "mobile": "136****7363"
+      }
+    }
+  ],
+  "registered_stores": [
+    "9656"
+  ],
+  "orders": [
+    {
+      "order_id": "CRM:O20250331000121",
+      "member_id": "Udec2b1e8c55cc75a76c1212d",
+      "store_id": "9656",
+      "ordered_at": "2025-03-31",
+      "status": "paid",
+      "gross_cents": 9784,
+      "paid_cents": 9784,
+      "refund_cents": 0,
+      "quantity": 2,
+      "channel": "商城",
+      "provenance": {
+        "order_id": "CRM:O20250331000121",
+        "member_id": "Udec2b1e8c55cc75a76c1212d",
+        "source_id": "CRM:QH10002589",
+        "source_file": "crm_order_export.csv",
+        "source_row": "38779"
+      }
+    },
+    {
+      "order_id": "CRM:O20250512000072",
+      "member_id": "Udec2b1e8c55cc75a76c1212d",
+      "store_id": "9656",
+      "ordered_at": "2025-05-12",
+      "status": "cancelled",
+      "gross_cents": 6402,
+      "paid_cents": 0,
+      "refund_cents": 0,
+      "quantity": 2,
+      "channel": "商城",
+      "provenance": {
+        "order_id": "CRM:O20250512000072",
+        "member_id": "Udec2b1e8c55cc75a76c1212d",
+        "source_id": "CRM:QH10002589",
+        "source_file": "crm_order_export.csv",
+        "source_row": "48378"
+      }
+    }
+  ],
+  "cards": [],
+  "card_scope": "原始卡记录含财务隔离项；不表示这些卡进入原 W04 指标。",
+  "coverage": [
+    "2024-09-01",
+    "2026-09-01"
+  ],
+  "page": {
+    "total": 2,
+    "returned": 2,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true
+  },
+  "versions": {
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "c1541dedc6416a15ef8d98c24937cc6ccdd76250a8fe65d657d340814cdabaa4",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "0f091e69c26ff76050ff795c7d4227404856c11e1b4c0871b6b092d625444429"
+  },
+  "evidence_id": "6011862432942644462d8040b433142ac1fe46298d58c8ed2de91e22195231d8"
+}

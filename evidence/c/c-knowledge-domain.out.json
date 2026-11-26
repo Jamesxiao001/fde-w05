@@ -1,0 +1,109 @@
+{
+  "status": "ok",
+  "hits": [
+    {
+      "node_id": "operations-4",
+      "quote": "本轮不向经证据确认的员工、异常身份提出运营联系建议。这里的“确认”来自业务核验记录，不能仅凭注册集中、姓名相似、没有订单等现象判断。",
+      "source": {
+        "id": "operations",
+        "version": "v0.1",
+        "level": "domain",
+        "valid_from": "2026-08-31",
+        "valid_until": "2026-09-02",
+        "conditions": {},
+        "source_file": "04_运营对象核验说明.md",
+        "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+        "chunk": 4
+      },
+      "applicability": "applicable",
+      "missing_conditions": [],
+      "match_count": 8
+    },
+    {
+      "node_id": "operations-9",
+      "quote": "运营排除不删除会员、账户或订单，也不自动扣减原经营指标。员工私人购买等记录仍按已核定的支付及退款口径参与相应经营统计。",
+      "source": {
+        "id": "operations",
+        "version": "v0.1",
+        "level": "domain",
+        "valid_from": "2026-08-31",
+        "valid_until": "2026-09-02",
+        "conditions": {},
+        "source_file": "04_运营对象核验说明.md",
+        "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+        "chunk": 9
+      },
+      "applicability": "applicable",
+      "missing_conditions": [],
+      "match_count": 7
+    },
+    {
+      "node_id": "operations-6",
+      "quote": "| 记录情况 | 本轮处理 |\n| --- | --- |\n| 有效记录确认员工身份 | 通过已核实的身份关系作用于该会员，本轮不推荐联系 |\n| 有效记录确认异常注册身份 | 在记录指定的账户或身份范围内排除运营推荐，保留原因及依据 |\n| 只有疑似线索、记录未完成或有效依据冲突 | 保留待核，不自动升级成已确认排除，也不当作已确认正常 |\n| 没有发现核验记录 | 只能说明现有材料中没有相应记录；结合声明的覆盖范围判断是否还有缺口，不声称已经证明其不是员工或异常对象 |",
+      "source": {
+        "id": "operations",
+        "version": "v0.1",
+        "level": "domain",
+        "valid_from": "2026-08-31",
+        "valid_until": "2026-09-02",
+        "conditions": {},
+        "source_file": "04_运营对象核验说明.md",
+        "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+        "chunk": 6
+      },
+      "applicability": "applicable",
+      "missing_conditions": [],
+      "match_count": 5
+    },
+    {
+      "node_id": "operations-5",
+      "quote": "配套记录按来源账户提供核验对象、核验依据及来源位置、结论、确认时间、状态和适用范围。依据应说明核对了什么，例如员工登记资料或注册复核记录；仅有一个没有来源的“异常”标签不足以支持判断。",
+      "source": {
+        "id": "operations",
+        "version": "v0.1",
+        "level": "domain",
+        "valid_from": "2026-08-31",
+        "valid_until": "2026-09-02",
+        "conditions": {},
+        "source_file": "04_运营对象核验说明.md",
+        "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+        "chunk": 5
+      },
+      "applicability": "applicable",
+      "missing_conditions": [],
+      "match_count": 2
+    },
+    {
+      "node_id": "operations-7",
+      "quote": "异常如果只针对一个来源账户，不能不经判断就给所有关联对象贴上相同结论。记录涉及“同一会员”的结论也必须建立在身份关联已核实的基础上。身份或适用范围未决时，应同时说明影响。",
+      "source": {
+        "id": "operations",
+        "version": "v0.1",
+        "level": "domain",
+        "valid_from": "2026-08-31",
+        "valid_until": "2026-09-02",
+        "conditions": {},
+        "source_file": "04_运营对象核验说明.md",
+        "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+        "chunk": 7
+      },
+      "applicability": "applicable",
+      "missing_conditions": [],
+      "match_count": 2
+    }
+  ],
+  "knowledge_version": "qinghe-w05-rules-20261008.1",
+  "index_sha256": "556daeccaeb7b896f73a5b65b0631a6214cbbd04e8000aac8ae3d5d0be6710d8",
+  "hard_constraints_from_program": true,
+  "retrieval": "local keyword retrieval",
+  "versions": {
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "c1541dedc6416a15ef8d98c24937cc6ccdd76250a8fe65d657d340814cdabaa4",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "0f091e69c26ff76050ff795c7d4227404856c11e1b4c0871b6b092d625444429"
+  },
+  "evidence_id": "5e1d8493a52b86be7231a6d62824d513efcf00ca1fe7516c4be7b64930384b5b"
+}

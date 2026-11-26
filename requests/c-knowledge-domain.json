@@ -1,0 +1,9 @@
+{
+  "name": "retrieve_knowledge",
+  "args": {
+    "query": "员工 异常身份 运营排除",
+    "reference_date": "2026-09-01",
+    "level": "domain",
+    "limit": 5
+  }
+}

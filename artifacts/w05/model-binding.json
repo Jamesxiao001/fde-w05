@@ -1,0 +1,20 @@
+{
+  "version": "w05-linkml-submission-1",
+  "source": "customer/w05/member.linkml.yaml",
+  "customer_code": "customer/w05/solution.py",
+  "source_sha256": "9341448e90bb9d5a560c446dd214363991c3ce002498328edbd504a6d20f7fe9",
+  "customer_code_sha256": "19b5dc0494b3a91761a9ea85b1ddb3e631f01e960ba5cb42dabca9445f6f357f",
+  "lock_sha256": "5c5baed8b58a433f53a8e02c99c98ec34b238cda7fb708ff9d6a3272ba5802aa",
+  "binding_sha256": "826bad5bbed2ac2f7eecc792c616edf6af4e8b5e3198084a41e0f04af68726f6",
+  "binding_dependencies_sha256": "0f091e69c26ff76050ff795c7d4227404856c11e1b4c0871b6b092d625444429",
+  "data_version": "qinghe-w05-v2.0-candidate.2",
+  "rules_version": "qinghe-w05-rules-20261008.1",
+  "generated_orm_sha256": "553778b9ed24b4bb996b5b3d03282d01bdff01c18e9feef27afa50c0626533bb",
+  "rebuild_required_in_new_workspace": true,
+  "generate_command": [
+    "gen-sqla",
+    "--sqla-style",
+    "2",
+    "customer/w05/member.linkml.yaml"
+  ]
+}

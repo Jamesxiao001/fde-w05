@@ -1,0 +1,107 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "fdf69110-4aec-4a4c-b9df-3ec35d5f80bf",
+  "model_mode": "live",
+  "model_name": "deepseek-v4-flash",
+  "prompt_sha256": "7ec0e637bf531969f08cfd039db05cbe0261ac0aecfc822c0d922aef9b77cc55",
+  "status": "completed",
+  "result": {
+    "status": "completed",
+    "summary": "2026年8月（2026-08-01至2026-09-01，不含结束）全公司净销售额为 861,276.29 元（86,127,629 分）。该金额为本次统计范围内成交订单的净销售额合计，未按门店或会员归属门店拆分。数据覆盖青禾 CRM 与旧 POS 导出；未决来源保留为独立财务桶，不能解释为已验证自然人；运营员工或异常排除不扣减经营指标。精确自然人数验收仍为待定。",
+    "evidence_ids": [
+      "b8e023a9e6c165298c4fae3f315454491f15b5f611e3b3f8b2758af850ee24c2"
+    ],
+    "recommendations": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "2026年8月（2026-08-01至2026-09-01，不含结束）全公司净销售额是多少？指标 net_sales_cents"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": []
+        },
+        "sql": "SELECT\n  SUM(CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END) AS net_sales_cents\nFROM \"data\".\"main\".\"order_facts\" order_facts_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+        "columns": [
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            86127629
+          ]
+        ],
+        "seconds": 0.109,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "c9443b9721f7d37967baecd503cb73da141fab98ba814902acf2a2ff6b5e1e16",
+        "catalog_sha256": "92818cbf7a2a0aaa5e277a06b4842dd208e9f65e51c51c7edaa0b2dd95b1c3b2",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 299,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "2026年8月（2026-08-01至2026-09-01，不含结束）全公司净销售额为861,276.29元。该金额为本次统计范围内成交订单的净销售额合计，未按门店或会员归属门店拆分。数据覆盖青禾CRM与旧POS导出，未决来源保留独立财务桶，不能解释为已验证自然人；运营员工或异常排除不扣减经营指标。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "2026年8月（2026-08-01至2026-09-01，不含结束）全公司净销售额是多少？指标 net_sales_cents",
+        "trace_id": "f20afe76-24f2-4b38-bb4f-bd34071fc27f",
+        "elapsed_seconds": 7.063,
+        "model_usage": {
+          "prompt_tokens": 23932,
+          "completion_tokens": 464,
+          "total_tokens": 24396
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "b8e023a9e6c165298c4fae3f315454491f15b5f611e3b3f8b2758af850ee24c2"
+      },
+      "call_id": "call_00_WikGBmCRRjCqtBBBqD6U5524"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 36233,
+    "completion_tokens": 736,
+    "total_tokens": 36969
+  },
+  "trace_id": "8bbcf9c645bcb0e6993b5eaaa75d153a"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "store",
+    "name": "成交门店",
+    "meaning": "订单发生的门店编号"
+  },
+  {
+    "id": "home_store",
+    "name": "唯一已知来源注册门店属性",
+    "meaning": "只有已知关系唯一时保留；多门店和未知为 NULL，全部关系通过会员服务取得"
+  },
+  {
+    "id": "member",
+    "name": "统一身份与未决来源桶",
+    "meaning": "已核实来源组成的自然人；未决账户仅用于金额守恒，独立财务桶不计作已验证自然人"
+  },
+  {
+    "id": "store__region",
+    "name": "成交地区",
+    "meaning": "订单成交门店所在地区"
+  },
+  {
+    "id": "store__store_name",
+    "name": "成交门店名称",
+    "meaning": "订单成交门店的名称"
+  },
+  {
+    "id": "home_store__region",
+    "name": "唯一已知注册门店地区属性",
+    "meaning": "唯一已知注册关系的地区；多门店和未知为 NULL，不能代表全部所属关系"
+  },
+  {
+    "id": "home_store__store_name",
+    "name": "唯一已知注册门店名称属性",
+    "meaning": "唯一已知注册关系的名称；全部关系通过来源账户取得"
+  },
+  {
+    "id": "order__channel",
+    "name": "订单渠道",
+    "meaning": "订单发生的渠道"
+  },
+  {
+    "id": "order__status",
+    "name": "订单状态",
+    "meaning": "订单记录的状态"
+  },
+  {
+    "id": "member__tier",
+    "name": "来源一致的会员等级属性",
+    "meaning": "来源等级一致时保留；冲突为 NULL，原来源等级另查"
+  },
+  {
+    "id": "metric_time__day",
+    "name": "统计日",
+    "meaning": "按所选指标定义的统计时间逐日展示"
+  },
+  {
+    "id": "metric_time__month",
+    "name": "统计月",
+    "meaning": "按所选指标定义的统计时间逐自然月展示"
+  }
+]

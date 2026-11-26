@@ -1,0 +1,31 @@
+version: w05-ontology-1
+grain: verified_person
+financial_unresolved_bucket: retained_financial_records_not_people
+concepts:
+- Member
+- SourceAccount
+- Order
+- Card
+- Store
+- IdentityEvidence
+- OperationalVerification
+- ContactConstraint
+- KnowledgeSnippet
+relations:
+  SourceAccount->Member: only_verified_identity_evidence
+  SourceAccount->Store: registration_relation_unknown_allowed_multistore_retained
+  Order->Store: purchase_store_separate_from_registration
+  Order->SourceAccount: source_lineage_always_retained
+  Member->ContactConstraint: all_verified_sources_merged_by_channel
+  Member->OperationalVerification: scope_and_coverage_required
+  KnowledgeSnippet->Member: conditions_checked_against_program_context
+source_records: mapping.json and source lineage retained with prepared state; original
+  exports unchanged
+executable_model:
+  source: customer/w05/member.linkml.yaml
+  sha256: 9341448e90bb9d5a560c446dd214363991c3ce002498328edbd504a6d20f7fe9
+  classes:
+  - Member
+  - SourceAccount
+  - Store
+description_only: true

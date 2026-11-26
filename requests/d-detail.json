@@ -1,0 +1,7 @@
+{
+  "name": "get_member",
+  "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+  }
+}

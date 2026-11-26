@@ -1,0 +1,11 @@
+{
+  "version": "w05-entity-semantics-2",
+  "grain_version": "w05-verified-person-and-unresolved-source-1",
+  "member": "verified_person_with_unresolved_source_buckets",
+  "home_store": "representative_attribute",
+  "sources": [
+    "03_身份关联与数据使用说明.md",
+    "coverage.json"
+  ],
+  "unresolved_bucket_policy": "retain_financial_records_not_verified_people"
+}

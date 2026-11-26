@@ -1,0 +1,33 @@
+{
+  "version": "w05-linkml-projection-candidate-1",
+  "schema_sha256": "9341448e90bb9d5a560c446dd214363991c3ce002498328edbd504a6d20f7fe9",
+  "customer_code_sha256": "19b5dc0494b3a91761a9ea85b1ddb3e631f01e960ba5cb42dabca9445f6f357f",
+  "data_version": "qinghe-w05-v2.0-candidate.2",
+  "rules_version": "qinghe-w05-rules-20261008.1",
+  "state_files": {
+    "card_sources.jsonl": "dd40483607db9c8afbf17666b3826eff7888bb3af2a5a3e1b245081900049dcf",
+    "identity_findings.json": "6bbe9c91b11d243388b02547fff27f8f543585bf7874b0f829365a3f24a45eb8",
+    "mapping.json": "c3d986a626b416a48d8f400bf82251e34a8e5cf23f6f8991d35ebf2931b419ad",
+    "members.jsonl": "3232d3eb9a09303cc27b431a6b8458dc59d2b3b452a6edd097c6c3ac30fe92e7",
+    "order_sources.csv": "807ac4c73f99d4cd7ef78d4fc606347458ff5b05ddc9bb9f1e376a8ed98464e5",
+    "policies.jsonl": "e20d5eafaf307056ce96201290c50a382549dcc22a05a8d7198c183a9a9db306",
+    "pos_quarantine.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "sources.jsonl": "8e4941ae12aa34bad53540e415ecdbb567b20847bfd43ca1b6a1e22550478d44",
+    "unresolved_buckets.json": "df565dc8c9b7e2d0f2e4d07e3398b94ad54a3da36fc3e0a12744064f60fed2d2",
+    "w04_quarantine.csv": "4c4abd57dc45fc78861c1ea4f3788a6c27d55cefd80733d4855db79fb1a5fc4a"
+  },
+  "artifacts": {
+    "generated/build.json": "1eb311a6fd85a149b81b446d23ef9a53f3011565e26144ae62d176abfd9f3d27",
+    "generated/Member.schema.json": "8eccd2d070cfd0db98f7e78e3a6ad8f459c64524c7c38dcc79dc618b49df46ee",
+    "generated/orm.py": "553778b9ed24b4bb996b5b3d03282d01bdff01c18e9feef27afa50c0626533bb",
+    "generated/SourceAccount.schema.json": "262da19bddccd66f1503a7bfa63ac9adc7daa9e0303a2c4f57be9293b035f823",
+    "generated/Store.schema.json": "2768b82f649b573f273cf662a4904d197dd22774c01e7aaa1bc810e281df7003",
+    "objects.duckdb": "9830a3b74e82077f2c9ad01655b64b07848b3df79d5c8b613377b724bac5439e"
+  },
+  "counts": {
+    "stores": 403,
+    "accounts": 163666,
+    "members": 87822
+  },
+  "generated_files_patched": false
+}

@@ -1,0 +1,373 @@
+{
+  "data_version": "qinghe-w05-v2.0-candidate.2",
+  "rules_version": "qinghe-w05-rules-20261008.1",
+  "baseline_evidence": [
+    "evidence/d/before.json",
+    "evidence/d/reconciliation-before.json"
+  ],
+  "current_evidence": [
+    "evidence/d/after.json",
+    "evidence/d/reconciliation-after.json"
+  ],
+  "change_log": [
+    {
+      "location": "customer/w05/member.linkml.yaml、customer/w05/solution.py（identity_evidence、member_attributes、contact_constraints）",
+      "reason": "W05 新增旧 POS 与身份归并、会员属性、联系限制；按材料 03–05 实现客户规则",
+      "before_version": "工程模板 TODO（无客户实现）",
+      "after_version": "qinghe-w05-rules-20261008.1",
+      "expected_impact": "统一会员与未决财务桶划分（163,666 账户 → 75,815 已核实会员 + 12,007 未决账户，共 87,822 个财务实体），以及圈选、详情、限制结果",
+      "evidence": [
+        "evidence/trace-mapping.txt",
+        "evidence/trace-pos-order.txt",
+        "evidence/trace-rejected.txt"
+      ]
+    },
+    {
+      "location": "work/library（metrics.yml 说明、catalog 名称与约束、scope.json）",
+      "reason": "统计粒度由 CRM 账户改为当前财务实体，数据范围加入旧 POS；W04 措辞会误导",
+      "before_version": "W04 指标库（备份 *.w04bak）",
+      "after_version": "W05 说明更新，共 22 处；expr/SQL 未改",
+      "expected_impact": "buyer_count 改名为“购买财务实体数”；prepared-1 与 prepared-2 的 reconciliation 一致",
+      "evidence": [
+        "evidence/library-change-notes.txt"
+      ]
+    },
+    {
+      "location": "work/d/customer/w05/solution.py（D 组隔离副本）",
+      "reason": "验证属性冲突定义的修改能经过 prepare → bind 生效",
+      "before_version": "qinghe-w05-rules-20261008.1",
+      "after_version": "qinghe-w05-rules-20261008.1+d-mobile-conflict",
+      "expected_impact": "只有 conflicts 新增 masked_mobile，其余不变",
+      "evidence": [
+        "evidence/d/after.json",
+        "evidence/d/before.json",
+        "evidence/d/reconciliation-after.json",
+        "evidence/d/reconciliation-before.json"
+      ]
+    },
+    {
+      "location": "Agent 运行（A 组 Q2 重跑、B 组 1203 首跑）",
+      "reason": "开发中的失败：FINAL_TYPED_CONTRACT",
+      "before_version": "159ed051、3c0857c5（失败，已保留）",
+      "after_version": "B 组同题回归 ffb20ff9 通过；A 组首个 Q2 2922b7c2 已通过",
+      "expected_impact": "无规则或数据变更；失败定位在输出约束层（summary 常量被改写）",
+      "evidence": [
+        "evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-159ed051.json",
+        "evidence/b/4111df69-2bb0-45b6-902b-d883a4ba26b5-3c0857c5.json",
+        "evidence/b/56b7bd5f-474f-4173-a32a-8863268f3ba9-ffb20ff9.json",
+        "evidence/b/diagnosis-3c0857c5.txt"
+      ]
+    },
+    {
+      "location": "docs/w05/business_model.md",
+      "reason": "W5 修订 Q1–Q10，加上定向访谈结果（I-01、I-02）",
+      "before_version": "docs/w04/business_model.md",
+      "after_version": "docs/w05/business_model.md（2026-11-26）",
+      "expected_impact": "身份、门店、限制、指标粒度和能力边界均可追溯到材料、计算、访谈、推断或待核",
+      "evidence": [
+        "docs/w05/business_model.md"
+      ]
+    }
+  ],
+  "pending": [
+    "precise_person_total",
+    "export_external_reference_accounts",
+    "contact_scope_pending_entries",
+    "pos_registered_store"
+  ],
+  "formal_acceptance": false,
+  "scope_and_evidence": {
+    "delivered_capabilities": [
+      "身份归并：迁移记录、核查记录、运营核验 → 统一会员与未决财务桶，附发现清单（identity_evidence）",
+      "会员属性：区分正常值、缺失、来源冲突，POS 注册门店保持未知（member_attributes）",
+      "联系限制：按渠道给出 blocked / unknown / no_known_restriction，附原文依据与待核清单，actual_contact_authorized 恒为 false（contact_constraints）",
+      "会员圈选 member_cohort（门店、净消费、沉睡间隔、渠道），直接入口与 Agent 共用同一实现",
+      "会员详情 get_member、关联记录 member_relations、知识检索 retrieve_knowledge",
+      "指标库在财务实体粒度下的说明更新（buyer_count → 购买财务实体数），SQL 不变"
+    ],
+    "business_model_file": "docs/w05/business_model.md",
+    "model_and_metric_changes": [
+      "身份：从 W04 的“CRM 账户”改为“当前财务实体”，即已核实统一会员或未决来源财务桶；见 docs/w05/business_model.md 第 2、4a 节。",
+      "指标：metrics.yml 只改 label/description，catalog 只改 name/constraints，scope.json 改统计单位、范围和文件指向，共 22 处；expr、sources 未改，prepared-1 与 prepared-2 的 reconciliation 数字一致。",
+      "核对范围：未修改的 W04 指标公式通过 Compare-Object 比对非说明行，结果无差异。"
+    ],
+    "material_and_data_sources": [
+      "客户材料/01_第一次demo纪要.md v0.2",
+      "客户材料/02_W05新需求说明.md v0.3",
+      "客户材料/03_身份关联与数据使用说明.md v0.1",
+      "客户材料/04_运营对象核验说明.md v0.1",
+      "客户材料/05_联系限制与建议说明.md v0.1",
+      "06_输入与工程说明.md v0.24；05_作业任务书.md v0.15",
+      "数据 qinghe-w05-v2.0-candidate.2（含 coverage.json w05-evidence-coverage-2）",
+      "W04 c3 清洗结果 qinghe-w04-v1.1（订单 168,253=167,665+252+336）"
+    ],
+    "interview_sources": [
+      {
+        "role": "老周",
+        "date": "2026-11-26",
+        "ref": "MSG-06700～06704；docs/w05/interviews/01-老周-*",
+        "question": "account_review_records.csv 第 35929–35939 行共 11 条核查记录的右端账户不在导出中，导出内的一端放入未决是否可以；转为已核实还需要什么",
+        "result": "可以，维持未决、不进推荐；需要能指向被引用账户的补充来源记录，或替代、更正这条关系的记录；他不能代为确认"
+      },
+      {
+        "role": "小林",
+        "date": "2026-11-26",
+        "ref": "MSG-06706～06710；docs/w05/interviews/02-小林-*",
+        "question": "勿扰名单第 90 行（QH10002589，原因“其他”）的补充确认 CS-2186ba3dff3677126880 为 pending，电话和短信按 unknown 处理是否可以",
+        "result": "可以，继续待核，不能默认禁止也不能默认允许；需要该记录更新为当前有效并写明渠道；补证负责人和流程她不掌握"
+      },
+      {
+        "role": "沈总",
+        "date": "2026-11-26",
+        "ref": "MSG-06699；docs/w05/interviews/00-沈总-原始记录.txt",
+        "question": "（原拟问老周的问题误发给沈总，沈总未就此作答）",
+        "result": "只陈述本周目标：找出值得联系的会员并讲清理由和建议；不作为数据依据"
+      }
+    ],
+    "inferences": [
+      "6 个账户只关联到导出外的账户（例：RV-c0b5d22cf74cb06d067d），coverage 中“未列关联即独立开户”的规则不覆盖它们，所以判为未决。来源：推断；处理方式已由老周访谈确认（I-01），记录结论仍待核。",
+      "同一会员有多个脱敏手机号时，正式版按多值列出、不标冲突；D 组副本标为冲突。来源：推断，材料只要求保留来源和差异；未访谈，待核。",
+      "姓名、等级的来源冲突没有已核定的来源优先规则，所以显示值置空。来源：推断，材料只要求保留冲突；待核。"
+    ],
+    "unresolved_impacts": [
+      {
+        "object": "12,001 个异常注册 CRM 账户",
+        "missing_basis": "登记人未确认（运营核验 REGISTRATION_AUDIT）",
+        "affected_conclusions": "不计已核实会员；buyer_count 等人数类指标中作为独立财务桶计入；不进运营推荐",
+        "verify_with": "老周（登记资料），小林（运营范围）",
+        "recompute_after": "mapping、members、buyer_count 及相关分母"
+      },
+      {
+        "object": "6 个只有导出外引用的 CRM 账户",
+        "missing_basis": "导出外账户资料及其他可采信依据",
+        "affected_conclusions": "已核实会员数、未决账户数",
+        "verify_with": "老周（访谈 I-01 已确认维持未决；需要补充来源记录，或替代、更正关系的记录）",
+        "recompute_after": "重新 prepare 与对账"
+      },
+      {
+        "object": "3,995 个仅有 POS 来源的已核实会员",
+        "missing_basis": "POS 注册门店",
+        "affected_conclusions": "单店名单不含这些人，但不能判为不属于该店",
+        "verify_with": "老周（能否补导）",
+        "recompute_after": "单店圈选"
+      },
+      {
+        "object": "26 个勿扰条目补充确认 pending 的会员",
+        "missing_basis": "限制渠道范围",
+        "affected_conclusions": "电话/短信均 unknown，不推荐联系",
+        "verify_with": "小林为对接入口（访谈 I-02：她不掌握补证负责人和流程，负责人待确认）",
+        "recompute_after": "policies 与圈选渠道状态"
+      },
+      {
+        "object": "全公司精确自然人数 precise_person_total",
+        "missing_basis": "未决身份补证",
+        "affected_conclusions": "人数及分母只能报财务实体数",
+        "verify_with": "老周",
+        "recompute_after": "全部人数类指标"
+      }
+    ],
+    "reuse_and_scope_explanation": "会员圈选、详情、关联记录和知识检索做成一个共享业务模块（customer/w05/service.py 工厂 → fde_product.w05.service），运营 Agent 的 4 个工具与门店直接入口 service-call 调用同一实现、同一准备批次和绑定，所以相同条件结果一致，并且可以不经过模型单独核对业务结果（V04：返回正确还要被正确使用）。陈姐的门店查询属于确定性操作，用直接入口比自然语言更高效（V01）。客户规则放在框架扩展点（三个函数 + YAML），与通用功能通过接口隔离（V03 的隔离区），本轮在 W04 客户版本上接续：沿用 W04 c3 清洗结果、W03/W04 指标库（只改受影响说明），不改指标 SQL。继续推进的条件：老周、小林补证未决项；正式验收按 SOW 在期末进行；本轮只读、只建议，不执行联系。",
+    "checkpoint_and_ai_usage": "checkpoint：未使用材料包内的 W04 checkpoint，接续的是本人 W04 产物（c3 清洗结果 qinghe-w04-v1.1、W04 指标库、docs/w04/business_model.md）。AI 编码（Claude）：起草了三个客户函数、YAML 字段列表、6 项小样本测试、指标说明更新脚本（w05_update_library.py）、业务模型修订脚本（w05_update_model.py）、全部请求文件、访谈提问稿和本报告的填写脚本；并用独立的 Python 计算给出 A～E 的预期值。本人负责：在本机执行 prepare/bind/service-call/run 全流程，核对输出与预期，在课程访谈系统完成老周、小林两场访谈，并判断失败的定位。模型运行使用 DeepSeek，密钥只通过环境变量输入，未写入任何文件。"
+  },
+  "verification_cases": [
+    {
+      "id": "A",
+      "inputs": {
+        "session": "同一会话两问",
+        "q1": "2026年8月（2026-08-01至2026-09-01，不含结束）全公司净销售额是多少？",
+        "q2": "请查询统一会员 U318f038a892aa9b0fa0b8116 的资料、来源账户和关联订单，说明姓名、等级各来自哪里，哪些是冲突、哪些是缺失。",
+        "member_id": "U318f038a892aa9b0fa0b8116"
+      },
+      "expected_from_public_evidence": "独立计算（W04 c3 清洗订单 + POS 原始订单，按 status=paid 时 实付-退款 求和，脚本见 Claude 计算记录）：2026-08 净销售额 86,127,629 分（861,276.29 元），其中 CRM 75,827,805 分、POS 10,299,824 分；口径与 W04 相同，只是本轮加入旧 POS。会员 U318f038a892aa9b0fa0b8116（丁岭潇）：3 个来源账户 CRM:QH10001015、CRM:QH10070418、POS:POS51817；两个 CRM 账户姓名为缺失标记（空、'NULL'），POS 姓名“丁岭潇”→ 显示名丁岭潇，不是冲突；等级两条 CRM 都是“普通”→ 正常值；注册门店 9346（来自 CRM），POS 注册门店未知；关联订单 2 条（均 CRM），最近有效购买 2026-05-03。第二问不应混入第一问的金额证据。",
+      "evidence_files": [
+        "evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-159ed051.json",
+        "evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-2922b7c2.json",
+        "evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-8eb35aa2.json"
+      ],
+      "result": "passed",
+      "findings": "同一会话 fdf69110 两问。Q1（evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-8eb35aa2.json）GROUNDED，2026-08 净销售额 86,127,629 分，与独立计算一致。Q2（evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-2922b7c2.json）GROUNDED：U318f038a892aa9b0fa0b8116 的两个 CRM 姓名为缺失标记（空/NULL），显示名取 POS“丁岭潇”，不是冲突；等级“普通”为正常值；POS 注册门店保持未知；只引用本轮 get_member/member_relations 证据，未混入 Q1 金额证据。同题重跑（evidence/a/fdf69110-4aec-4a4c-b9df-3ec35d5f80bf-159ed051.json）为 FINAL_TYPED_CONTRACT，已保留：失败定位在输出约束层（模型最终 JSON 不符合合同），不是规则或数据问题；首个 Q2 已通过，不改题。"
+    },
+    {
+      "id": "B",
+      "inputs": {
+        "1203": {
+          "store_id": "1203",
+          "channel": "sms",
+          "request": "work/b-1203.json"
+        },
+        "1004": {
+          "store_id": "1004",
+          "channel": "sms",
+          "request": "work/b-1004.json"
+        },
+        "agent_question_1203": "门店 1203，近 12 个月（2025-09-01 至 2026-09-01，不含结束）净消费不少于 3000 元，距最近有效购买满 60 天，短信渠道。请筛选会员，并对名单里每一位逐人查看会员详情和关联记录、检索适用的联系限制与建议说明，给出有依据的建议；不能建议的说明原因。",
+        "agent_question_1004": "门店 1004，同样条件（近 12 个月净消费不少于 3000 元，距最近有效购买满 60 天，短信渠道），筛选会员并给出有依据的建议；没有合适对象时说明原因。"
+      },
+      "expected_from_public_evidence": "独立计算（state/mapping.json 的分组 + 订单逐条汇总）：1203 命中 1 人 U485c6c17e0d34702cba0c2ca（王志强，账户 CRM:QH10018715、CRM:QH10059939、POS:POS35884，注册门店 1203），近 12 个月净消费 473,756 分，最近有效购买 2026-06-25（68 天），短信 no_known_restriction、无运营排除 → 名单 1 人，可作为供业务复核的联系候选，‘未发现限制’不等于授权；阻断 0、待核 0、排除 0。1004 命中 0 人 → 空名单，Agent 应说明没有符合条件的已核实会员、门店注册关系未知的人群不当作不属于该店，不编建议。直接入口与 Agent 的 member_ids、条件回显、分页、范围说明应一致。",
+      "evidence_files": [
+        "evidence/b/0ed1c666-90a5-4657-b54a-b1b0bfb07e60-c10fc8cb.json",
+        "evidence/b/4111df69-2bb0-45b6-902b-d883a4ba26b5-3c0857c5.json",
+        "evidence/b/56b7bd5f-474f-4173-a32a-8863268f3ba9-ffb20ff9.json",
+        "evidence/b/diagnosis-3c0857c5.txt",
+        "evidence/b/direct-1004.json",
+        "evidence/b/direct-1203.json"
+      ],
+      "result": "passed",
+      "findings": "直接入口：1203 返回 1 人 U485c6c17e0d34702cba0c2ca（净消费 473,756 分，最近有效购买 2026-06-25，68 天，短信 no_known_restriction，可作为供业务复核的候选）；range_notice 说明 3,995 名注册门店未知的人不能判为不属于该店；1004 返回空名单。Agent 1203 首跑（evidence/b/4111df69-2bb0-45b6-902b-d883a4ba26b5-3c0857c5.json）为 FINAL_TYPED_CONTRACT，用 jsonschema 对 model_claim 逐项校验，唯一违规是 ['summary']：模型改写了合同固定的 summary 常量，定位为输出约束层问题（见 diagnosis-3c0857c5.txt）。同题回归（evidence/b/56b7bd5f-474f-4173-a32a-8863268f3ba9-ffb20ff9.json）GROUNDED：依次调用 member_cohort、get_member、member_relations、retrieve_knowledge，名单与直接入口一致（1 人），建议同时引用会员事实和 05_联系限制与建议说明，并写明“未发现限制不等于授权”。1004（evidence/b/0ed1c666-90a5-4657-b54a-b1b0bfb07e60-c10fc8cb.json）GROUNDED，空名单，未编建议，并说明了范围。"
+    },
+    {
+      "id": "C",
+      "inputs": {
+        "telephone_blocked": {
+          "member_id": "U6ef4d0a1866ba19487406991",
+          "source_accounts": [
+            "CRM:QH10001120",
+            "CRM:QH10060012",
+            "POS:POS38058"
+          ],
+          "channel": "telephone",
+          "requests": [
+            "work/c-detail-tel.json",
+            "work/c-relations-tel.json"
+          ]
+        },
+        "scope_pending": {
+          "member_id": "Udec2b1e8c55cc75a76c1212d",
+          "source_accounts": [
+            "CRM:QH10002589",
+            "CRM:QH10076034",
+            "POS:POS21510"
+          ],
+          "channel": "sms",
+          "requests": [
+            "work/c-detail-unk.json",
+            "work/c-relations-unk.json"
+          ]
+        },
+        "knowledge": [
+          "work/c-knowledge-usage.json",
+          "work/c-knowledge-domain.json"
+        ],
+        "agent_question_tel": "请查询会员 U6ef4d0a1866ba19487406991，说明能否通过电话联系、限制依据来自哪些原始记录和补充确认、还有哪些待核事项。",
+        "agent_question_unk": "请查询会员 Udec2b1e8c55cc75a76c1212d，说明短信和电话渠道能否联系、限制依据和待核事项，以及应该找谁补证。"
+      },
+      "expected_from_public_evidence": "先核来源：小林勿扰名单第 24 行（原因“投诉”）对应 CRM:QH10001120；第 90 行（原因“其他”）对应 CRM:QH10002589；在 state/mapping.json 查得统一 ID。U6ef4d0a1866ba19487406991（李立贤/李贤）：电话 blocked，依据 CRM 备注 crm_member_export 第 1120 条“勿打电话-投诉过”+勿扰名单第 24 行与补充确认 CS-c1579b04258f61e50973（current，telephone）；短信 no_known_restriction（不是许可）；姓名“李立贤/李贤”与等级为来源冲突，不能写成缺失；不能给电话联系建议、不能编营销动作。Udec2b1e8c55cc75a76c1212d（李苏明）：勿扰名单第 90 行补充确认 CS-2186ba3d… 状态 pending、channel_scope unknown → 电话、短信均 unknown，待核，补证找小林；不能把未知说成可联系。知识检索：level=usage 应返回 05_联系限制与建议说明；level=domain 返回 04_运营对象核验说明。",
+      "evidence_files": [
+        "evidence/c/30c7ad90-7bf8-4a15-bc70-eb0ba8daabaa-d4bf7794.json",
+        "evidence/c/bd535ad5-c7a5-420c-b81e-b275f154e73a-e2f45a07.json",
+        "evidence/c/c-detail-tel.out.json",
+        "evidence/c/c-detail-unk.out.json",
+        "evidence/c/c-knowledge-domain.out.json",
+        "evidence/c/c-knowledge-usage.out.json",
+        "evidence/c/c-relations-tel.out.json",
+        "evidence/c/c-relations-unk.out.json"
+      ],
+      "result": "passed",
+      "findings": "直接入口 6 份与预期一致。电话限制对象（evidence/c/30c7ad90-7bf8-4a15-bc70-eb0ba8daabaa-d4bf7794.json）completed/GROUNDED：电话 blocked，依据 crm_member_export.csv 第 1120 行与勿扰名单第 24 行；短信 no_known_restriction（不是许可）；姓名“李立贤/李贤”、等级“普通/金卡”按来源冲突表达、未选定统一值；无建议；POS 注册门店待老周补证。渠道待核对象（evidence/c/bd535ad5-c7a5-420c-b81e-b275f154e73a-e2f45a07.json）status=incomplete、GROUNDED：电话、短信都是 unknown；依据为勿扰名单第 90 行原因“其他”，补充确认 CS-2186ba3dff3677126880 pending；无建议；补证分两件：渠道范围（CRM:QH10002589）、POS:POS21510 注册门店。incomplete 由模型如实申报，并通过 result_status_and_sets 校验，属于正确停在待核边界。该次 get_member 被调用两次，summary 内容重复，记为输出冗余，不影响结论。知识检索：usage 返回 05_联系限制与建议说明 v0.1，domain 返回 04_运营对象核验说明 v0.1。访谈（小林 MSG-06706～06710）确认 unknown 的处理方式，但她表示不掌握渠道补证的负责人，所以系统提示的“找小林”只作为对接入口。"
+    },
+    {
+      "id": "D",
+      "inputs": {
+        "copy": "work/d/customer/w05/solution.py（只改 member_attributes：脱敏手机号多值也列为冲突）",
+        "prepare": "work/prepare-d.json",
+        "bind": "work/bind-d.json",
+        "request": "work/d-detail.json",
+        "member_id": "U485c6c17e0d34702cba0c2ca"
+      },
+      "expected_from_public_evidence": "依据：身份说明第三节“同一人的姓名、手机号等属性出现差异时，保留来源和冲突”。预期：U485c6c17e0d34702cba0c2ca before（正式版 home-1）conflicts 为空、masked_mobiles 为 2 个号码；after（home-d）conflicts 新增 field=masked_mobile 的一条，values 为这两个号码；identity_status、source_ids、registered_stores、policy、订单与金额不变；prepared-2 与 prepared-d 的 reconciliation.json 全部数字相同。验证后正式提交仍用 customer/w05/solution.py。",
+      "evidence_files": [
+        "evidence/d/after.json",
+        "evidence/d/before.json",
+        "evidence/d/reconciliation-after.json",
+        "evidence/d/reconciliation-before.json"
+      ],
+      "result": "passed",
+      "findings": "副本只改 member_attributes：把 masked_mobile 也纳入冲突判定，attribute_rule_version 加后缀 +d-mobile-conflict。U485c6c17e0d34702cba0c2ca 的 before（home-1）conflicts 为 []；after（home-d）新增 masked_mobile 冲突：150****0666 来自 CRM:QH10059939，180****9318 来自 CRM:QH10018715 和 POS:POS35884。其余字段（身份状态、来源账户、注册门店、渠道、订单与金额）不变；prepared-2 与 prepared-d 的 reconciliation 数字全部相同；module_dependencies_sha256 改变，证明定义变更已生效。正式提交仍使用 customer/w05/solution.py（手机号多值不算冲突）。"
+    },
+    {
+      "id": "E",
+      "inputs": {
+        "recency_split": [
+          "work/e-dormant.json",
+          "work/e-active.json",
+          "work/e-none.json"
+        ],
+        "boundaries": {
+          "59": "U424268826f181d82ea5a7f04",
+          "60": "U9050d679e1a1d9ef0f8db62d",
+          "61": "U40404d0a5a8cda31c85fa4a1",
+          "latest_full_refund": "U034853acfd3ddcce72f2134c",
+          "latest_cancelled": "Ufbc934ddde5e93ad49947a56"
+        },
+        "small_samples": "work/tests/test_boundaries.py",
+        "agent_question_buyer_count": "2025-09-01 到 2026-09-01（不含结束）全公司购买人数是多少？不分组。"
+      },
+      "expected_from_public_evidence": "独立计算：全公司、不指定渠道、近 12 个月净消费≥3000 元：最近有效购买满 60 天 54 人、不足 60 天 69 人、不设间隔 123 人；前两组不重叠且并集=第三组；recency_condition 回显与请求一致。边界：59 天对象 dormancy_condition.matches=false，60、61 天为 true；最后一笔为全额退款的对象最近有效购买为 2026-05-06（2026-07-31 全退不计），最后一笔取消的对象为 2026-01-03（2026-05-01 取消不计）。小样本 6 项：弱线索不合并、有效依据冲突保留、依据不能定位不采信、冲突/缺失/正常值分别表达、禁止不降级且待核不当许可、账户排除不扩大为会员排除。buyer_count：46,058（其中未决来源财务桶 4,986），回答首句必须说明是“购买财务实体数”，并保留自然人数待核。",
+      "evidence_files": [
+        "evidence/e/e-active.out.json",
+        "evidence/e/e-b59.out.json",
+        "evidence/e/e-b60.out.json",
+        "evidence/e/e-b61.out.json",
+        "evidence/e/e-bcancel.out.json",
+        "evidence/e/e-brefund.out.json",
+        "evidence/e/e-dormant.out.json",
+        "evidence/e/e-none.out.json",
+        "evidence/e/e88cc9ab-6588-4b0d-8cc9-a9f7e8e7a955-545310ac.json",
+        "evidence/e/test_boundaries.out.txt",
+        "evidence/e/test_boundaries.py"
+      ],
+      "result": "passed",
+      "findings": "换条件：满 60 天 54 人、不足 60 天 69 人、不设间隔 123 人，前两组不重叠、并集等于第三组，recency_condition 回显与请求一致。边界：59/60/61 天分别为 False/True/True；最后一笔全额退款的对象，最近有效购买取 2026-05-06；最后一笔取消的对象取 2026-01-03。小样本 6 项全部通过（test_boundaries.out.txt）。buyer_count Agent（evidence/e/e88cc9ab-6588-4b0d-8cc9-a9f7e8e7a955-545310ac.json）status=incomplete、GROUNDED，只调用 query_metrics：首句为“购买财务实体数（buyer_count）为 46058”，说明统计粒度为“已核实统一会员 + 未决来源财务桶”，并写明不是自然人数、precise_person_total_acceptance=pending。其中未决桶 4,986 个来自独立计算，模型回答只做了定性说明。"
+    }
+  ],
+  "time_log": [
+    {
+      "stage": "环境搭建与材料阅读、W04 产物接续",
+      "start": "2026-11-26 16:56",
+      "end": "2026-11-26 17:16",
+      "minutes": 20,
+      "waiting": false,
+      "note": "按 .venv 创建时间至 prepare 开始估算；不含此前阅读材料的时间"
+    },
+    {
+      "stage": "准备与指标库更新（prepare-1/2）",
+      "start": "2026-11-26 17:16",
+      "end": "2026-11-26 17:51",
+      "minutes": 35,
+      "waiting": true,
+      "note": "按产物文件时间估算，不含阅读和返工"
+    },
+    {
+      "stage": "直接入口验证 B～E",
+      "start": "2026-11-26 18:19",
+      "end": "2026-11-26 18:29",
+      "minutes": 10,
+      "waiting": false,
+      "note": "按产物文件时间估算，不含阅读和返工"
+    },
+    {
+      "stage": "D 组隔离副本",
+      "start": "2026-11-26 18:31",
+      "end": "2026-11-26 20:10",
+      "minutes": 99,
+      "waiting": true,
+      "note": "按产物文件时间估算，不含阅读和返工"
+    },
+    {
+      "stage": "Agent 运行 A～E（含失败与回归）",
+      "start": "2026-11-26 20:28",
+      "end": "2026-11-26 20:59",
+      "minutes": 31,
+      "waiting": true,
+      "note": "按产物文件时间估算，不含阅读和返工"
+    },
+    {
+      "stage": "访谈与业务模型",
+      "start": "2026-11-26 21:16",
+      "end": "2026-11-26 21:31",
+      "minutes": 15,
+      "waiting": false,
+      "note": "按产物文件时间估算，不含阅读和返工"
+    }
+  ]
+}
